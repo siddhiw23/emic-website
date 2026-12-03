@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T02:23:58.460Z",
+  "updatedAt": "2026-12-03T07:14:56.789Z",
   "source": "https://finance.yahoo.com/",
   "sourceLabel": "Yahoo Finance",
   "delayed": true,
@@ -11,16 +11,12 @@
       "label": "Emerging Markets ex-SOE",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 31.128999710083008,
-      "changePercent": 0.52,
-      "timestamp": "2026-11-30",
+      "price": 30.790000915527344,
+      "changePercent": -0.68,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/XC?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 32.691001892089844
-        },
         {
           "date": "2026-09-03",
           "value": 32.869998931884766
@@ -264,6 +260,14 @@
         {
           "date": "2026-11-30",
           "value": 31.128999710083008
+        },
+        {
+          "date": "2026-12-01",
+          "value": 31
+        },
+        {
+          "date": "2026-12-02",
+          "value": 30.790000915527344
         }
       ]
     },
@@ -274,16 +278,12 @@
       "label": "Latin America 40",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 31.75,
-      "changePercent": 0.35,
-      "timestamp": "2026-11-30",
+      "price": 31.280000686645508,
+      "changePercent": -0.57,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/ILF?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 36.220001220703125
-        },
         {
           "date": "2026-09-03",
           "value": 36.349998474121094
@@ -527,6 +527,14 @@
         {
           "date": "2026-11-30",
           "value": 31.75
+        },
+        {
+          "date": "2026-12-01",
+          "value": 31.459999084472656
+        },
+        {
+          "date": "2026-12-02",
+          "value": 31.280000686645508
         }
       ]
     },
@@ -537,16 +545,12 @@
       "label": "Emerging Markets Asia",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 104.0199966430664,
-      "changePercent": 2.85,
-      "timestamp": "2026-11-30",
+      "price": 103.93000030517578,
+      "changePercent": -1.07,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/EEMA?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 116.91999816894531
-        },
         {
           "date": "2026-09-03",
           "value": 117.33999633789062
@@ -790,6 +794,14 @@
         {
           "date": "2026-11-30",
           "value": 104.0199966430664
+        },
+        {
+          "date": "2026-12-01",
+          "value": 105.05000305175781
+        },
+        {
+          "date": "2026-12-02",
+          "value": 103.93000030517578
         }
       ]
     },
@@ -800,16 +812,12 @@
       "label": "Africa",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 24.34000015258789,
-      "changePercent": -0.12,
-      "timestamp": "2026-11-30",
+      "price": 24.549999237060547,
+      "changePercent": 0.99,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/AFK?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 29.25
-        },
         {
           "date": "2026-09-03",
           "value": 29.8700008392334
@@ -1053,6 +1061,14 @@
         {
           "date": "2026-11-30",
           "value": 24.34000015258789
+        },
+        {
+          "date": "2026-12-01",
+          "value": 24.309999465942383
+        },
+        {
+          "date": "2026-12-02",
+          "value": 24.549999237060547
         }
       ]
     },
@@ -1063,16 +1079,12 @@
       "label": "Commodity Index",
       "category": "Commodity ETF",
       "currency": "USD",
-      "price": 29.3700008392334,
-      "changePercent": -0.61,
-      "timestamp": "2026-11-30",
+      "price": 30.200000762939453,
+      "changePercent": 0.94,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 31.93000030517578
-        },
         {
           "date": "2026-09-03",
           "value": 31.959999084472656
@@ -1316,6 +1328,14 @@
         {
           "date": "2026-11-30",
           "value": 29.3700008392334
+        },
+        {
+          "date": "2026-12-01",
+          "value": 29.920000076293945
+        },
+        {
+          "date": "2026-12-02",
+          "value": 30.200000762939453
         }
       ]
     },
@@ -1326,16 +1346,12 @@
       "label": "USD / Mexican peso",
       "category": "Currency",
       "currency": "MXN",
-      "price": 19.679399490356445,
-      "changePercent": 0.2,
-      "timestamp": "2026-12-01",
+      "price": 19.657400131225586,
+      "changePercent": -0.11,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/MXN%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 16.990070343017578
-        },
         {
           "date": "2026-09-03",
           "value": 16.987199783325195
@@ -1591,6 +1607,10 @@
         {
           "date": "2026-12-01",
           "value": 19.679399490356445
+        },
+        {
+          "date": "2026-12-02",
+          "value": 19.657400131225586
         }
       ]
     },
@@ -1601,16 +1621,12 @@
       "label": "USD / Chinese yuan",
       "category": "Currency",
       "currency": "CNY",
-      "price": 6.664000034332275,
-      "changePercent": 0,
-      "timestamp": "2026-12-01",
+      "price": 6.663300037384033,
+      "changePercent": -0.01,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/CNY%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 6.720200061798096
-        },
         {
           "date": "2026-09-03",
           "value": 6.718999862670898
@@ -1866,6 +1882,10 @@
         {
           "date": "2026-12-01",
           "value": 6.664000034332275
+        },
+        {
+          "date": "2026-12-02",
+          "value": 6.663300037384033
         }
       ]
     },
@@ -1876,16 +1896,12 @@
       "label": "USD / Indian rupee",
       "category": "Currency",
       "currency": "INR",
-      "price": 92.26930236816406,
-      "changePercent": -0.77,
-      "timestamp": "2026-12-01",
+      "price": 92.52519989013672,
+      "changePercent": 0.28,
+      "timestamp": "2026-12-02",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/INR%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-02",
-          "value": 94.9552001953125
-        },
         {
           "date": "2026-09-03",
           "value": 94.48770141601562
@@ -2141,6 +2157,10 @@
         {
           "date": "2026-12-01",
           "value": 92.26930236816406
+        },
+        {
+          "date": "2026-12-02",
+          "value": 92.52519989013672
         }
       ]
     }
