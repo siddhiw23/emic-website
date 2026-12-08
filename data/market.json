@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T08:05:27.738Z",
+  "updatedAt": "2026-12-08T01:58:11.640Z",
   "source": "https://finance.yahoo.com/",
   "sourceLabel": "Yahoo Finance",
   "delayed": true,
@@ -1346,16 +1346,12 @@
       "label": "USD / Mexican peso",
       "category": "Currency",
       "currency": "MXN",
-      "price": 19.70330047607422,
-      "changePercent": 0.73,
-      "timestamp": "2026-12-04",
+      "price": 19.748010635375977,
+      "changePercent": 0.23,
+      "timestamp": "2026-12-07",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/MXN%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-07",
-          "value": 16.885509490966797
-        },
         {
           "date": "2026-09-08",
           "value": 16.94729995727539
@@ -1611,6 +1607,10 @@
         {
           "date": "2026-12-04",
           "value": 19.70330047607422
+        },
+        {
+          "date": "2026-12-07",
+          "value": 19.748010635375977
         }
       ]
     },
@@ -1621,16 +1621,12 @@
       "label": "USD / Chinese yuan",
       "category": "Currency",
       "currency": "CNY",
-      "price": 6.659999847412109,
-      "changePercent": -0.01,
-      "timestamp": "2026-12-04",
+      "price": 6.670100212097168,
+      "changePercent": 0.15,
+      "timestamp": "2026-12-07",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/CNY%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-07",
-          "value": 6.7108001708984375
-        },
         {
           "date": "2026-09-08",
           "value": 6.7108001708984375
@@ -1886,6 +1882,10 @@
         {
           "date": "2026-12-04",
           "value": 6.659999847412109
+        },
+        {
+          "date": "2026-12-07",
+          "value": 6.670100212097168
         }
       ]
     },
@@ -1896,16 +1896,12 @@
       "label": "USD / Indian rupee",
       "category": "Currency",
       "currency": "INR",
-      "price": 92.25,
-      "changePercent": -0.79,
-      "timestamp": "2026-12-04",
+      "price": 92.9729995727539,
+      "changePercent": 0.78,
+      "timestamp": "2026-12-07",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/INR%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-07",
-          "value": 94.4302978515625
-        },
         {
           "date": "2026-09-08",
           "value": 94.49189758300781
@@ -2161,6 +2157,10 @@
         {
           "date": "2026-12-04",
           "value": 92.25
+        },
+        {
+          "date": "2026-12-07",
+          "value": 92.9729995727539
         }
       ]
     }
