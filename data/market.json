@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:02:41.378Z",
+  "updatedAt": "2026-12-18T05:19:41.448Z",
   "source": "https://finance.yahoo.com/",
   "sourceLabel": "Yahoo Finance",
   "delayed": true,
@@ -11,9 +11,9 @@
       "label": "Emerging Markets ex-SOE",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 30.168500900268555,
-      "changePercent": 0.9,
-      "timestamp": "2026-12-17",
+      "price": 29.899999618530273,
+      "changePercent": -0.42,
+      "timestamp": "2026-12-16",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/XC?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
@@ -268,10 +268,6 @@
         {
           "date": "2026-12-16",
           "value": 29.899999618530273
-        },
-        {
-          "date": "2026-12-17",
-          "value": 30.168500900268555
         }
       ]
     },
@@ -553,9 +549,9 @@
       "label": "Emerging Markets Asia",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 85.45999908447266,
-      "changePercent": 2.83,
-      "timestamp": "2026-12-17",
+      "price": 83.11000061035156,
+      "changePercent": 2.15,
+      "timestamp": "2026-12-16",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/EEMA?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
@@ -810,10 +806,6 @@
         {
           "date": "2026-12-16",
           "value": 83.11000061035156
-        },
-        {
-          "date": "2026-12-17",
-          "value": 85.45999908447266
         }
       ]
     },
@@ -1366,16 +1358,12 @@
       "label": "USD / Mexican peso",
       "category": "Currency",
       "currency": "MXN",
-      "price": 19.912599563598633,
-      "changePercent": 0.58,
-      "timestamp": "2026-12-16",
+      "price": 19.985300064086914,
+      "changePercent": 0.37,
+      "timestamp": "2026-12-17",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/MXN%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-17",
-          "value": 17.240280151367188
-        },
         {
           "date": "2026-09-18",
           "value": 17.163440704345703
@@ -1631,6 +1619,10 @@
         {
           "date": "2026-12-16",
           "value": 19.912599563598633
+        },
+        {
+          "date": "2026-12-17",
+          "value": 19.985300064086914
         }
       ]
     },
@@ -1641,16 +1633,12 @@
       "label": "USD / Chinese yuan",
       "category": "Currency",
       "currency": "CNY",
-      "price": 6.700399875640869,
-      "changePercent": 0.33,
-      "timestamp": "2026-12-16",
+      "price": 6.710999965667725,
+      "changePercent": 0.16,
+      "timestamp": "2026-12-17",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/CNY%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-17",
-          "value": 6.705999851226807
-        },
         {
           "date": "2026-09-18",
           "value": 6.707399845123291
@@ -1906,6 +1894,10 @@
         {
           "date": "2026-12-16",
           "value": 6.700399875640869
+        },
+        {
+          "date": "2026-12-17",
+          "value": 6.710999965667725
         }
       ]
     },
@@ -1916,16 +1908,12 @@
       "label": "USD / Indian rupee",
       "category": "Currency",
       "currency": "INR",
-      "price": 92.01000213623047,
-      "changePercent": -0.19,
-      "timestamp": "2026-12-16",
+      "price": 92.09519958496094,
+      "changePercent": 0.09,
+      "timestamp": "2026-12-17",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/INR%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-17",
-          "value": 96.1323013305664
-        },
         {
           "date": "2026-09-18",
           "value": 95.79920196533203
@@ -2181,6 +2169,10 @@
         {
           "date": "2026-12-16",
           "value": 92.01000213623047
+        },
+        {
+          "date": "2026-12-17",
+          "value": 92.09519958496094
         }
       ]
     }
