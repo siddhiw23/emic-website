@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T00:33:01.866Z",
+  "updatedAt": "2026-12-22T13:58:10.833Z",
   "source": "World Bank Data360 / WDI",
   "license": "CC BY 4.0; verify indicator metadata for exceptions",
   "items": [
     {
       "label": "GDP growth",
       "area": "Lower middle income",
-      "value": 5.961818,
+      "value": 6.134653,
       "unit": "%",
       "period": "2025",
       "indicator": "WB_WDI_NY_GDP_MKTP_KD_ZG"
@@ -14,7 +14,7 @@
     {
       "label": "GDP growth",
       "area": "Upper middle income",
-      "value": 4.205335,
+      "value": 4.251763,
       "unit": "%",
       "period": "2025",
       "indicator": "WB_WDI_NY_GDP_MKTP_KD_ZG"
@@ -22,7 +22,7 @@
     {
       "label": "Inflation",
       "area": "Lower middle income",
-      "value": 3.555137,
+      "value": 3.570966,
       "unit": "%",
       "period": "2025",
       "indicator": "WB_WDI_FP_CPI_TOTL_ZG"
