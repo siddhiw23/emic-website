@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T15:15:07.290Z",
+  "updatedAt": "2026-12-22T00:33:01.866Z",
   "source": "World Bank Data360 / WDI",
   "license": "CC BY 4.0; verify indicator metadata for exceptions",
   "items": [
@@ -38,7 +38,7 @@
     {
       "label": "FDI inflows",
       "area": "Lower middle income",
-      "value": 1.465154,
+      "value": 1.449831,
       "unit": "% GDP",
       "period": "2025",
       "indicator": "WB_WDI_BX_KLT_DINV_WD_GD_ZS"
@@ -46,7 +46,7 @@
     {
       "label": "FDI inflows",
       "area": "Upper middle income",
-      "value": 1.093175,
+      "value": 1.095942,
       "unit": "% GDP",
       "period": "2025",
       "indicator": "WB_WDI_BX_KLT_DINV_WD_GD_ZS"
