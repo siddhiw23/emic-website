@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T23:04:10.220Z",
+  "updatedAt": "2026-12-23T05:58:38.642Z",
   "source": "https://finance.yahoo.com/",
   "sourceLabel": "Yahoo Finance",
   "delayed": true,
@@ -11,9 +11,9 @@
       "label": "Emerging Markets ex-SOE",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 30.177499771118164,
-      "changePercent": -0.36,
-      "timestamp": "2026-12-22",
+      "price": 30.285999298095703,
+      "changePercent": 0.1,
+      "timestamp": "2026-12-21",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/XC?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
@@ -268,10 +268,6 @@
         {
           "date": "2026-12-21",
           "value": 30.285999298095703
-        },
-        {
-          "date": "2026-12-22",
-          "value": 30.177499771118164
         }
       ]
     },
@@ -282,9 +278,9 @@
       "label": "Latin America 40",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 29.610000610351562,
-      "changePercent": 0.07,
-      "timestamp": "2026-12-22",
+      "price": 29.59000015258789,
+      "changePercent": 1.3,
+      "timestamp": "2026-12-21",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/ILF?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
@@ -539,10 +535,6 @@
         {
           "date": "2026-12-21",
           "value": 29.59000015258789
-        },
-        {
-          "date": "2026-12-22",
-          "value": 29.610000610351562
         }
       ]
     },
@@ -553,9 +545,9 @@
       "label": "Emerging Markets Asia",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 84.13999938964844,
-      "changePercent": -1.42,
-      "timestamp": "2026-12-22",
+      "price": 85.3499984741211,
+      "changePercent": 0.66,
+      "timestamp": "2026-12-21",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/EEMA?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
@@ -810,10 +802,6 @@
         {
           "date": "2026-12-21",
           "value": 85.3499984741211
-        },
-        {
-          "date": "2026-12-22",
-          "value": 84.13999938964844
         }
       ]
     },
@@ -824,9 +812,9 @@
       "label": "Africa",
       "category": "Equity ETF",
       "currency": "USD",
-      "price": 23.059999465942383,
-      "changePercent": -0.65,
-      "timestamp": "2026-12-22",
+      "price": 23.209999084472656,
+      "changePercent": -2.44,
+      "timestamp": "2026-12-21",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/AFK?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
@@ -1081,10 +1069,6 @@
         {
           "date": "2026-12-21",
           "value": 23.209999084472656
-        },
-        {
-          "date": "2026-12-22",
-          "value": 23.059999465942383
         }
       ]
     },
@@ -1095,9 +1079,9 @@
       "label": "Commodity Index",
       "category": "Commodity ETF",
       "currency": "USD",
-      "price": 28.649999618530273,
-      "changePercent": 0.67,
-      "timestamp": "2026-12-22",
+      "price": 28.459999084472656,
+      "changePercent": -2.43,
+      "timestamp": "2026-12-21",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
@@ -1352,10 +1336,6 @@
         {
           "date": "2026-12-21",
           "value": 28.459999084472656
-        },
-        {
-          "date": "2026-12-22",
-          "value": 28.649999618530273
         }
       ]
     },
@@ -1366,16 +1346,12 @@
       "label": "USD / Mexican peso",
       "category": "Currency",
       "currency": "MXN",
-      "price": 20.109600067138672,
-      "changePercent": 0.93,
-      "timestamp": "2026-12-21",
+      "price": 19.941499710083008,
+      "changePercent": -0.84,
+      "timestamp": "2026-12-22",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/MXN%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-22",
-          "value": 17.21596908569336
-        },
         {
           "date": "2026-09-23",
           "value": 17.285600662231445
@@ -1631,6 +1607,10 @@
         {
           "date": "2026-12-21",
           "value": 20.109600067138672
+        },
+        {
+          "date": "2026-12-22",
+          "value": 19.941499710083008
         }
       ]
     },
@@ -1643,14 +1623,10 @@
       "currency": "CNY",
       "price": 6.7052001953125,
       "changePercent": 0,
-      "timestamp": "2026-12-21",
+      "timestamp": "2026-12-22",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/CNY%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-22",
-          "value": 6.695300102233887
-        },
         {
           "date": "2026-09-23",
           "value": 6.6996002197265625
@@ -1906,6 +1882,10 @@
         {
           "date": "2026-12-21",
           "value": 6.7052001953125
+        },
+        {
+          "date": "2026-12-22",
+          "value": 6.7052001953125
         }
       ]
     },
@@ -1916,16 +1896,12 @@
       "label": "USD / Indian rupee",
       "category": "Currency",
       "currency": "INR",
-      "price": 92.3030014038086,
-      "changePercent": 0.01,
-      "timestamp": "2026-12-21",
+      "price": 92.37640380859375,
+      "changePercent": 0.08,
+      "timestamp": "2026-12-22",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/INR%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-22",
-          "value": 95.71199798583984
-        },
         {
           "date": "2026-09-23",
           "value": 95.6897964477539
@@ -2181,6 +2157,10 @@
         {
           "date": "2026-12-21",
           "value": 92.3030014038086
+        },
+        {
+          "date": "2026-12-22",
+          "value": 92.37640380859375
         }
       ]
     }
