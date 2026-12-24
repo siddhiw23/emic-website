@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchText, userAgent, parseMarketCsv, parseYahooChart } from './feed-utils.mjs';
+import { fetchText, userAgent, parseMarketCsv, parseYahooChart, parseYouTubeFeed } from './feed-utils.mjs';
 
 const now = new Date('2026-11-14T12:00:00Z');
 const asset = { yahooSymbol: 'XC', currency: 'USD' };
@@ -88,4 +88,19 @@ test('FX observation dates use the source timezone, not UTC or the runner timezo
   result.meta.exchangeTimezoneName = 'Asia/Kolkata';
   result.timestamp = ['2026-11-10T23:00Z', '2026-11-11T23:00Z', '2026-11-12T23:00Z'].map(t => Date.parse(t) / 1000);
   assert.equal(parseYahooChart(data, asset, now).at(-1).date, '2026-11-13');
+});
+
+test('YouTube playlist feed yields decoded episodes, newest first, without malformed entries', () => {
+  const entry = (id, title, published, description = '') => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title>
+    <published>${published}</published><media:group><media:description>${description}</media:description></media:group></entry>`;
+  const xml = `<feed xmlns="http://www.w3.org/2005/Atom"><title>Playlist</title>
+    ${entry('aaaaaaaaaaa', 'Older', '2026-10-01T12:00:00+00:00', 'word '.repeat(60))}
+    ${entry('bbbbbbbbbbb', 'Growth &amp; Debt', '2026-11-01T12:00:00+00:00', 'First line.\nSecond line.')}
+    ${entry('bad', 'Broken id', '2026-12-01T12:00:00+00:00')}</feed>`;
+  assert.deepEqual(parseYouTubeFeed(xml), [
+    { id: 'bbbbbbbbbbb', title: 'Growth & Debt', excerpt: 'First line.', date: 'Nov 1, 2026' },
+    { id: 'aaaaaaaaaaa', title: 'Older', excerpt: `${'word '.repeat(44).trim()}…`, date: 'Oct 1, 2026' }
+  ]);
+  assert.throws(() => parseYouTubeFeed('<html></html>'), /not an Atom feed/);
+  assert.throws(() => parseYouTubeFeed('<feed></feed>'), /no valid episodes/);
 });

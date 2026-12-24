@@ -7,6 +7,9 @@ credentialed third-party API directly.
 
 - `data/posts.json`: recent public posts from the Beating Sisyphus Substack RSS
   feed.
+- `data/episodes.json`: the newest Beating Sisyphus episodes (at most 15) from
+  the public YouTube playlist feed, which needs no API key. The episode carousel
+  builds its links and thumbnail URLs from the video ids.
 - `data/development.json`: selected World Development Indicators from the World
   Bank Data360 API. The current pulse compares lower-middle-income and
   upper-middle-income economies on GDP growth, inflation, and foreign direct
@@ -74,7 +77,7 @@ workflow as failed; successful retries provide the deployment URL.
 Run regression checks with `node --test scripts/feed-utils.test.mjs`. To test
 live sources without replacing the site's snapshots, use
 `EMIC_DATA_DIR=/private/tmp/emic-feed-validation node scripts/refresh-data.mjs`.
-`--posts-only` and `--market-only` limit a run to the corresponding feed.
+`--posts-only`, `--episodes-only`, and `--market-only` limit a run to the corresponding feed.
 
 ## Attribution and review
 

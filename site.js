@@ -133,42 +133,6 @@ async function loadFeedTeasers() {
 }
 loadFeedTeasers();
 
-/* ---------- Featured post (Beating Sisyphus page) ---------- */
-async function loadFeatured() {
-  const el = document.getElementById('bs-featured');
-  if (!el) return;
-  try {
-    const data = await loadJson('posts.json');
-    const p = data.posts[0];
-    if (!p) throw new Error('No featured post');
-    const link = document.createElement('a');
-    link.href = safeExternalUrl(p.link) || 'https://beatingsisyphus.substack.com/';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    const thumbnail = safeExternalUrl(p.thumbnail);
-    if (thumbnail) {
-      const image = document.createElement('img');
-      image.src = thumbnail;
-      image.alt = '';
-      link.append(image);
-    } else {
-      const blank = document.createElement('div');
-      blank.className = 'f-thumb';
-      link.append(blank);
-    }
-    [['f-eyebrow', `Featured — ${p.isPodcast ? 'Podcast' : 'Article'}`], ['f-big', p.title], ['f-date', p.date]].forEach(([className, text]) => {
-      const field = document.createElement('div');
-      field.className = className;
-      field.textContent = text || '';
-      link.append(field);
-    });
-    el.replaceChildren(link);
-  } catch (e) {
-    el.innerHTML = '<p style="color:var(--secondary);">Visit <a class="textlink" href="https://beatingsisyphus.substack.com" target="_blank" rel="noopener">our Substack</a> for the latest.</p>';
-  }
-}
-loadFeatured();
-
 /* ---------- Accordions ---------- */
 document.querySelectorAll('.acc-btn').forEach((btn) => {
   btn.addEventListener('click', () => btn.closest('.acc-item').classList.toggle('open'));

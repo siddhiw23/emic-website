@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261116-1">
+<link rel="stylesheet" href="styles.css?v=20261223-1">
 <style>
   :root{
     --umber:#15110D;
@@ -77,12 +77,11 @@
   }
   .hero-copy h1 em{font-style:italic;font-weight:420;color:var(--gold);}
   .hero-copy p{font-size:clamp(17px,1.9vw,20px);color:var(--cream-dim);max-width:30ch;margin:0 0 30px;line-height:1.5;}
-  .hero-links{display:flex;gap:22px;flex-wrap:wrap;}
-  .hero-links a{
-    color:var(--cream);text-decoration:none;font-size:15.5px;
-    border-bottom:1px solid var(--gold-dim);padding-bottom:1px;
-  }
-  .hero-links a:hover{color:var(--gold);border-bottom-color:var(--gold);}
+  .platform-logos{display:flex;flex-wrap:wrap;gap:6px;margin-left:-11px;}
+  .platform-logos a{display:grid;place-items:center;width:46px;height:46px;color:var(--cream);transition:color .2s,transform .2s;}
+  .platform-logos a:hover{color:var(--gold);transform:translateY(-2px);}
+  .platform-logos svg{width:24px;height:24px;fill:currentColor;}
+  .platform-logos a:focus-visible{outline-color:var(--gold);}
 
   .hero-art{position:absolute;top:0;bottom:0;right:0;width:56%;margin:0;}
   .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 18%;}
@@ -156,14 +155,97 @@
     .creed li:first-child{border-top:1px solid var(--gold-dim);}
   }
 
-  /* ---------- Episodes ---------- */
-  .bs-episodes{padding-top:clamp(48px,7vw,86px);}
-  .episode-list .f-kind{
-    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--red);margin-bottom:6px;
+  /* ---------- Episodes: featured carousel ---------- */
+  .bs-episodes{padding-top:clamp(48px,7vw,86px);overflow:hidden;}
+  .bs-episodes .wrap{position:relative;z-index:1;}
+  .bs-episodes h2.ir-label{margin:0;}
+  .reel-glow{
+    position:absolute;top:-40px;left:50%;width:min(1500px,120vw);height:760px;transform:translateX(-50%);
+    background-position:center;background-size:cover;filter:blur(80px) saturate(1.1);opacity:.3;pointer-events:none;
+    -webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);
   }
-  .episode-list .f-date{margin-bottom:0;}
-  .episode-more{margin-top:22px;}
+  .reel{touch-action:pan-y;}
+  .reel-slides{display:grid;background:var(--raised);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);}
+  .reel-slide{
+    grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:center;
+    opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;
+  }
+  .reel-slide.is-active{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s;}
+  .reel-art{display:block;aspect-ratio:16/9;background:#2A231C;}
+  .reel-art img{display:block;width:100%;height:100%;object-fit:cover;}
+  .reel-copy{padding:clamp(18px,2vw,26px) clamp(20px,2.6vw,32px);}
+  .reel-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;}
+  .reel-copy h3{
+    font-family:'Newsreader',serif;font-weight:500;color:var(--cream);
+    font-size:clamp(23px,2.2vw,27px);line-height:1.16;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance;
+  }
+  .reel-guest{font-style:italic;font-size:18px;line-height:1.35;color:var(--gold);margin:0;}
+  .reel-excerpt{
+    font-size:16.5px;line-height:1.5;color:var(--cream-dim);margin:14px 0 0;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;
+  }
+  .reel-watch{
+    display:inline-block;margin-top:18px;padding:9px 18px;background:var(--gold);color:var(--umber);
+    font-size:16px;font-weight:600;text-decoration:none;transition:background .2s;
+  }
+  .reel-watch:hover{background:var(--cream);}
+
+  .reel-controls{display:flex;align-items:center;gap:2px;margin-top:14px;}
+  .reel-controls[hidden]{display:none;}
+  .reel-btn{
+    width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;cursor:pointer;
+    background:none;border:none;color:var(--muted);transition:color .2s;
+  }
+  .reel-btn:last-child{margin-right:-12px;}
+  .reel-btn:hover{color:var(--gold);}
+  .reel-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;}
+  .reel-dots{display:flex;flex:1;gap:6px;margin-right:12px;}
+  .reel-dots button{flex:1;max-width:64px;height:44px;padding:0;background:none;border:none;cursor:pointer;}
+  .reel-dots span{display:block;height:3px;background:rgba(200,169,107,.28);overflow:hidden;transition:background .2s;}
+  .reel-dots button:hover span{background:var(--gold-dim);}
+  .reel-dots i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;}
+  .reel-dots [aria-current] i{transform:none;}
+  .reel.is-auto .reel-dots [aria-current] i{animation:reel-progress 7s linear both;}
+  .reel.is-held .reel-dots i{animation-play-state:paused !important;}
+  @keyframes reel-progress{from{transform:scaleX(0);}to{transform:none;}}
+  /* styles.css shortens every animation under reduced motion, so the reel never auto-advances there. */
+  @media (prefers-reduced-motion:reduce){ .reel-toggle{display:none;} }
+
+  .bs-episodes .platform-logos{margin-top:18px;}
+
+  /* ---------- Guests: portraits over the places they talked about ---------- */
+  .guest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(24px,3vw,36px);}
+  .guest-card{
+    position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;gap:20px;
+    min-height:clamp(320px,33vw,390px);padding:clamp(18px,2.2vw,26px);
+    color:var(--cream);text-decoration:none;border:1px solid var(--line);background:var(--raised);
+    box-shadow:0 18px 50px rgba(0,0,0,.4);transition:border-color .25s ease;
+  }
+  .guest-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform .8s ease;}
+  .guest-card::before{
+    content:'';position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(to top,rgba(21,17,13,.97) 6%,rgba(21,17,13,.84) 40%,rgba(21,17,13,.5) 62%,rgba(21,17,13,.14) 84%,rgba(21,17,13,0));
+  }
+  .guest-card:hover{border-color:var(--gold);}
+  .guest-card:hover .guest-bg{transform:scale(1.05);}
+  .guest-portrait{flex:none;width:clamp(96px,10vw,122px);aspect-ratio:4/5;object-fit:cover;border:1px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5);}
+  .guest-place{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .guest-name{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(24px,2.7vw,32px);line-height:1.08;letter-spacing:-.01em;margin:0 0 6px;}
+  .guest-role{display:block;font-size:16.5px;line-height:1.35;color:var(--cream-dim);}
+  .guest-cta{display:inline-block;margin-top:12px;font-size:15.5px;border-bottom:1px solid var(--gold-dim);}
+  .guest-card:hover .guest-cta{color:var(--gold);border-bottom-color:var(--gold);}
+  .guest-credits{margin:16px 0 0;font-size:13px;line-height:1.5;color:var(--muted);}
+  .guest-credits a{color:inherit;}
+
+  .bs-episodes a:focus-visible,.bs-episodes button:focus-visible,.bs-guests a:focus-visible{outline-color:var(--gold);}
+
+  @media (max-width:960px){
+    .reel-slide{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;}
+  }
+  @media (max-width:720px){ .guest-grid{grid-template-columns:minmax(0,1fr);} }
+  @media (max-width:520px){
+    .reel-dots{gap:4px;margin-right:4px;}
+  }
 
   /* ---------- Atlas: countries analyzed ---------- */
   .bs-atlas{border-top:1px solid var(--line);}
@@ -228,30 +310,12 @@
     background:linear-gradient(180deg,var(--umber) 0,var(--umber) 55%,#1E1813 100%);
   }
   body.bs-dark ::selection{background:rgba(200,169,107,.28);}
-  body.bs-dark .bs-episodes{border-top:1px solid var(--line);}
+  body.bs-dark .bs-episodes,body.bs-dark .bs-guests{border-top:1px solid var(--line);}
   body.bs-dark .index-rule .ir-label{color:var(--gold);}
   body.bs-dark .index-rule .ir-line{border-top-color:var(--line);}
   body.bs-dark .textlink{color:var(--cream);border-bottom-color:var(--gold-dim);}
   body.bs-dark .textlink:hover{color:var(--gold);border-bottom-color:var(--gold);}
 
-  body.bs-dark .featured{background:var(--raised);box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid var(--line);}
-  body.bs-dark .featured .f-eyebrow{color:var(--gold);}
-  body.bs-dark .featured .f-big{color:var(--cream);}
-  body.bs-dark .featured .f-date{color:var(--text-dim);}
-  body.bs-dark .featured a:hover .f-big{color:var(--gold);}
-
-  body.bs-dark .feed{background:var(--raised);border-color:var(--line);box-shadow:0 10px 34px rgba(0,0,0,.3);}
-  body.bs-dark .feed a{border-bottom-color:var(--line);}
-  body.bs-dark .feed .f-title{color:var(--cream);}
-  body.bs-dark .feed a:hover .f-title{color:var(--gold);}
-  body.bs-dark .feed .f-date{color:var(--text-dim);}
-  body.bs-dark .episode-list .f-kind{color:var(--gold);}
-
-  body.bs-dark .guest{background:var(--raised);border-color:var(--line);color:var(--cream);}
-  body.bs-dark .guest:hover{border-color:var(--gold-dim);box-shadow:0 8px 24px rgba(0,0,0,.35);}
-  body.bs-dark .guest::after{color:var(--gold);}
-  body.bs-dark .guest .g-photo{background:#2A231C;}
-  body.bs-dark .guest .g-title{color:var(--text-dim);}
 
   body.bs-dark .bs-member .bsm-photo{background:#2A231C;box-shadow:0 0 0 1px var(--line);}
   body.bs-dark .bs-member .bsm-name{color:var(--cream);}
@@ -271,6 +335,14 @@
 </style>
 </head>
 <body class="bs-dark">
+
+<!-- Platform logos: Simple Icons (CC0) -->
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+  <symbol id="logo-spotify" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol>
+  <symbol id="logo-applepodcasts" viewBox="0 0 24 24"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z"/></symbol>
+  <symbol id="logo-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="logo-substack" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></symbol>
+</svg>
 
 <header class="masthead">
   <div class="wrap masthead-inner">
@@ -298,11 +370,11 @@
         <p class="hero-kicker">The EMIC and EMC<sup>2</sup> podcast</p>
         <h1 id="bs-title">Beating <em>Sisyphus</em></h1>
         <p>How emerging markets stop pushing the same boulder up the same hill.</p>
-        <div class="hero-links">
-          <a href="https://open.spotify.com/show/7DOx0zfgbVNiluDSoQJCmI" target="_blank" rel="noopener">Spotify</a>
-          <a href="https://podcasts.apple.com/us/podcast/id1855339237" target="_blank" rel="noopener">Apple Podcasts</a>
-          <a href="https://www.youtube.com/playlist?list=PLsusrzm7-OaTbS2kVoUfYs78COGlG85wf" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://beatingsisyphus.substack.com/" target="_blank" rel="noopener">Substack</a>
+        <div class="platform-logos">
+          <a href="https://open.spotify.com/show/7DOx0zfgbVNiluDSoQJCmI" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg aria-hidden="true"><use href="#logo-spotify"/></svg></a>
+          <a href="https://podcasts.apple.com/us/podcast/id1855339237" target="_blank" rel="noopener" aria-label="Apple Podcasts" title="Apple Podcasts"><svg aria-hidden="true"><use href="#logo-applepodcasts"/></svg></a>
+          <a href="https://www.youtube.com/playlist?list=PLsusrzm7-OaTbS2kVoUfYs78COGlG85wf" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg aria-hidden="true"><use href="#logo-youtube"/></svg></a>
+          <a href="https://beatingsisyphus.substack.com/" target="_blank" rel="noopener" aria-label="Substack" title="Substack"><svg aria-hidden="true"><use href="#logo-substack"/></svg></a>
         </div>
       </div>
       <figure class="hero-art">
@@ -337,59 +409,82 @@
     </div>
   </section>
 
-  <section class="section bs-episodes">
+  <section class="section bs-episodes" aria-labelledby="episodes-title">
+    <div class="reel-glow" id="reel-glow"></div>
     <div class="wrap">
-      <div class="split">
-
-        <div>
-          <div class="index-rule">
-            <span class="ir-label">Latest</span>
-          </div>
-          <div class="featured" id="bs-featured">Loading…</div>
-
-          <div class="index-rule">
-            <span class="ir-label">Recent episodes</span>
-          </div>
-          <div class="feed episode-list" id="bs-episodes">Loading…</div>
-          <p class="episode-more"><a class="textlink" href="https://beatingsisyphus.substack.com/" target="_blank" rel="noopener">Full archive ↗</a></p>
-        </div>
-
-        <div>
-          <div class="index-rule">
-            <span class="ir-label">Across the table</span>
-          </div>
-
-          <a class="guest" href="https://youtu.be/983qdYvxPDg?si=CuYfZTGdBVhoKsG2" target="_blank" rel="noopener" aria-label="Watch the Christopher Barrett interview on YouTube">
-            <div class="g-photo"><img src="https://static.wixstatic.com/media/8812e8_a8e27b92d38b4cf7947245a3ce55850a~mv2.jpg" alt="Christopher Barrett"></div>
-            <div>
-              <div class="g-name">Christopher Barrett</div>
-              <div class="g-title">Professor, Cornell SC Johnson College of Business</div>
-            </div>
-          </a>
-          <a class="guest" href="https://youtu.be/5OIX8_YjROA?si=c61X1etX-B3ox3aU" target="_blank" rel="noopener" aria-label="Watch the Iván Duque interview on YouTube">
-            <div class="g-photo"><img src="https://static.wixstatic.com/media/8812e8_48cddd5eb4384dc3824b105b765d1adc~mv2.jpg" alt="Iván Duque"></div>
-            <div>
-              <div class="g-name">Iván Duque</div>
-              <div class="g-title">Former President of Colombia</div>
-            </div>
-          </a>
-          <a class="guest" href="https://youtu.be/GX1C9gx3Mpk?si=j1OGN9jIBSgO6ZgS" target="_blank" rel="noopener" aria-label="Watch the Laura Chinchilla interview on YouTube">
-            <div class="g-photo"><img src="https://static.wixstatic.com/media/8812e8_d6cd173e42ea46109682d8eaa478609f~mv2.jpg" alt="Laura Chinchilla"></div>
-            <div>
-              <div class="g-name">Laura Chinchilla</div>
-              <div class="g-title">Former President of Costa Rica</div>
-            </div>
-          </a>
-          <a class="guest" href="https://youtu.be/9tEhN0WLkW8?si=KRLMyMUZL1KfaeD0" target="_blank" rel="noopener" aria-label="Watch the Lord O'Neill interview on YouTube">
-            <div class="g-photo"><img src="https://static.wixstatic.com/media/8812e8_9eb4b56c50514b1883446e64cda8b7a8~mv2.jpg" alt="The Lord O'Neill of Gatley"></div>
-            <div>
-              <div class="g-name">The Lord O'Neill of Gatley</div>
-              <div class="g-title">Economist who coined BRICS</div>
-            </div>
-          </a>
-        </div>
-
+      <div class="index-rule">
+        <h2 class="ir-label" id="episodes-title">Latest episodes</h2>
       </div>
+
+      <div id="bs-reel-block">
+        <div class="reel" id="bs-reel" role="group" aria-roledescription="carousel" aria-label="Latest episodes">
+          <div class="reel-slides" id="reel-slides">Loading…</div>
+          <div class="reel-controls" hidden>
+            <div class="reel-dots" id="reel-dots"></div>
+            <button class="reel-btn reel-toggle" id="reel-toggle" type="button"></button>
+            <button class="reel-btn" id="reel-prev" type="button" aria-label="Previous episode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 4.5 8l5.5 5.5"/></svg></button>
+            <button class="reel-btn" id="reel-next" type="button" aria-label="Next episode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="platform-logos">
+        <a href="https://open.spotify.com/show/7DOx0zfgbVNiluDSoQJCmI" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg aria-hidden="true"><use href="#logo-spotify"/></svg></a>
+        <a href="https://podcasts.apple.com/us/podcast/id1855339237" target="_blank" rel="noopener" aria-label="Apple Podcasts" title="Apple Podcasts"><svg aria-hidden="true"><use href="#logo-applepodcasts"/></svg></a>
+        <a href="https://www.youtube.com/playlist?list=PLsusrzm7-OaTbS2kVoUfYs78COGlG85wf" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg aria-hidden="true"><use href="#logo-youtube"/></svg></a>
+        <a href="https://beatingsisyphus.substack.com/" target="_blank" rel="noopener" aria-label="Substack" title="Substack"><svg aria-hidden="true"><use href="#logo-substack"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bs-guests" aria-labelledby="guests-title">
+    <div class="wrap">
+      <div class="index-rule">
+        <span class="ir-label">Across the table</span>
+      </div>
+      <h2 class="atlas-title" id="guests-title">The people <em>behind the conversations.</em></h2>
+      <div class="guest-grid">
+        <a class="guest-card" href="https://youtu.be/983qdYvxPDg?si=CuYfZTGdBVhoKsG2" target="_blank" rel="noopener">
+          <img class="guest-bg" src="assets/guests/cornell.webp" alt="" loading="lazy" style="object-position:50% 45%;">
+          <img class="guest-portrait" src="https://static.wixstatic.com/media/8812e8_a8e27b92d38b4cf7947245a3ce55850a~mv2.jpg" alt="" loading="lazy">
+          <div>
+            <span class="guest-place">Cornell</span>
+            <h3 class="guest-name">Christopher Barrett</h3>
+            <span class="guest-role">Professor, Cornell SC Johnson College of Business</span>
+            <span class="guest-cta">Watch the interview ↗</span>
+          </div>
+        </a>
+        <a class="guest-card" href="https://youtu.be/5OIX8_YjROA?si=c61X1etX-B3ox3aU" target="_blank" rel="noopener">
+          <img class="guest-bg" src="assets/guests/colombia.webp" alt="" loading="lazy" style="object-position:60% 30%;">
+          <img class="guest-portrait" src="https://static.wixstatic.com/media/8812e8_48cddd5eb4384dc3824b105b765d1adc~mv2.jpg" alt="" loading="lazy">
+          <div>
+            <span class="guest-place">Colombia</span>
+            <h3 class="guest-name">Iván Duque</h3>
+            <span class="guest-role">Former President of Colombia</span>
+            <span class="guest-cta">Watch the interview ↗</span>
+          </div>
+        </a>
+        <a class="guest-card" href="https://youtu.be/GX1C9gx3Mpk?si=j1OGN9jIBSgO6ZgS" target="_blank" rel="noopener">
+          <img class="guest-bg" src="assets/guests/costa-rica.webp" alt="" loading="lazy" style="object-position:50% 30%;">
+          <img class="guest-portrait" src="https://static.wixstatic.com/media/8812e8_d6cd173e42ea46109682d8eaa478609f~mv2.jpg" alt="" loading="lazy">
+          <div>
+            <span class="guest-place">Costa Rica</span>
+            <h3 class="guest-name">Laura Chinchilla</h3>
+            <span class="guest-role">Former President of Costa Rica</span>
+            <span class="guest-cta">Watch the interview ↗</span>
+          </div>
+        </a>
+        <a class="guest-card" href="https://youtu.be/9tEhN0WLkW8?si=KRLMyMUZL1KfaeD0" target="_blank" rel="noopener">
+          <img class="guest-bg" src="assets/guests/shanghai.webp" alt="" loading="lazy" style="object-position:62% 50%;">
+          <img class="guest-portrait" src="https://static.wixstatic.com/media/8812e8_9eb4b56c50514b1883446e64cda8b7a8~mv2.jpg" alt="" loading="lazy">
+          <div>
+            <span class="guest-place">BRICS</span>
+            <h3 class="guest-name">The Lord O'Neill of Gatley</h3>
+            <span class="guest-role">Economist who coined BRICS</span>
+            <span class="guest-cta">Watch the interview ↗</span>
+          </div>
+        </a>
+      </div>
+      <p class="guest-credits">Background photos, cropped: <a href="https://commons.wikimedia.org/wiki/File:Cornell_University_arts_quad.JPG" target="_blank" rel="noopener">Cornell Arts Quad</a> by Eustress (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Valle_de_Cocora,_Colombia_03.jpg" target="_blank" rel="noopener">Cocora Valley, Colombia</a> by Bernard Gagnon (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Arenal_volcano_(70785p)_(cropped).jpg" target="_blank" rel="noopener">Arenal Volcano, Costa Rica</a> by Rhododendrites (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_panorama.jpg" target="_blank" rel="noopener">Pudong, Shanghai</a> by King of Hearts (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>).</p>
     </div>
   </section>
 
@@ -427,19 +522,13 @@
         <span class="ir-label">Listen and watch</span>
       </div>
       <div class="media-embeds">
-        <article class="media-embed media-embed-youtube">
-          <div class="media-embed-head"><span>YouTube</span><a href="https://www.youtube.com/playlist?list=PLsusrzm7-OaTbS2kVoUfYs78COGlG85wf" target="_blank" rel="noopener">Open playlist ↗</a></div>
-          <div class="video-frame">
-            <iframe src="https://www.youtube.com/embed/videoseries?list=PLsusrzm7-OaTbS2kVoUfYs78COGlG85wf" title="Latest Beating Sisyphus videos on YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe>
-          </div>
-        </article>
         <article class="media-embed">
           <div class="media-embed-head"><span>Spotify</span><a href="https://open.spotify.com/show/7DOx0zfgbVNiluDSoQJCmI" target="_blank" rel="noopener">Open show ↗</a></div>
-          <iframe class="podcast-frame spotify-frame" src="https://open.spotify.com/embed/show/7DOx0zfgbVNiluDSoQJCmI/video?utm_source=generator&amp;theme=0" title="Latest Beating Sisyphus episodes on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>
+          <iframe class="podcast-frame" src="https://open.spotify.com/embed/show/7DOx0zfgbVNiluDSoQJCmI/video?utm_source=generator&amp;theme=0" title="Latest Beating Sisyphus episodes on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>
         </article>
         <article class="media-embed">
           <div class="media-embed-head"><span>Apple Podcasts</span><a href="https://podcasts.apple.com/us/podcast/id1855339237" target="_blank" rel="noopener">Open show ↗</a></div>
-          <iframe class="podcast-frame apple-frame" src="https://embed.podcasts.apple.com/us/podcast/beating-sisyphus-how-emerging-markets-overcome-the/id1855339237?theme=auto" title="Latest Beating Sisyphus episodes on Apple Podcasts" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+          <iframe class="podcast-frame" src="https://embed.podcasts.apple.com/us/podcast/beating-sisyphus-how-emerging-markets-overcome-the/id1855339237?theme=auto" title="Latest Beating Sisyphus episodes on Apple Podcasts" allow="autoplay; encrypted-media" loading="lazy"></iframe>
         </article>
       </div>
     </div>
@@ -467,35 +556,143 @@
   </div>
 </footer>
 
-<script src="members-data.js?v=20261124-1"></script>
+<script src="members-data.js?v=20261224-1"></script>
 <script src="site.js?v=20261124-1"></script>
 <script>
-  /* Recent episodes: everything after the featured post, titles and dates only. */
+  /* Episodes: the newest few rotate in the carousel. */
   (async () => {
-    const el = document.getElementById('bs-episodes');
-    if (!el) return;
+    const FEATURED = 7;
+    const $ = (id) => document.getElementById(id);
+    const make = (tag, className, text) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    };
+    const watchLink = (id, className) => {
+      const link = make('a', className);
+      link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      return link;
+    };
+    const thumb = (id, size) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${size}.jpg`;
+    /* YouTube has no HD thumbnail for some uploads and answers with a 120px placeholder instead. */
+    const thumbImage = (id) => {
+      const image = make('img');
+      const fallBack = () => {
+        image.onload = image.onerror = null;
+        image.src = thumb(id, 'hqdefault');
+      };
+      image.alt = '';
+      image.onerror = fallBack;
+      image.onload = () => { if (image.naturalWidth <= 120) fallBack(); };
+      return image;
+    };
+
+    const reel = $('bs-reel');
+    let episodes;
     try {
-      const data = await loadJson('posts.json');
-      const posts = data.posts.slice(1, 6);
-      if (!posts.length) throw new Error('No posts');
-      const cards = posts.map((post) => {
-        const link = document.createElement('a');
-        link.href = safeExternalUrl(post.link) || 'https://beatingsisyphus.substack.com/';
-        link.target = '_blank';
-        link.rel = 'noopener';
-        [['f-kind', post.isPodcast ? 'Podcast' : 'Article'], ['f-title', post.title], ['f-date', post.date]].forEach(([className, text]) => {
-          if (!text) return;
-          const field = document.createElement('div');
-          field.className = className;
-          field.textContent = text;
-          link.append(field);
-        });
-        return link;
+      episodes = (await loadJson('episodes.json')).episodes.slice(0, FEATURED).map((episode) => {
+        const [title, ...guest] = episode.title.split(' | ');
+        return { ...episode, title, guest: guest.join(' | ') };
       });
-      el.replaceChildren(...cards);
+      if (!episodes.length) throw new Error('No episodes');
     } catch (e) {
-      el.innerHTML = '<p style="color:var(--secondary);margin:0;">Recent episodes are at <a class="textlink" href="https://beatingsisyphus.substack.com" target="_blank" rel="noopener">beatingsisyphus.substack.com</a>.</p>';
+      $('bs-reel-block').replaceChildren(make('p', 'reel-excerpt', 'Episodes could not be loaded here. Find them all on YouTube:'));
+      return;
     }
+
+    const slides = episodes.map((episode, i) => {
+      const slide = make('div', 'reel-slide');
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `${i + 1} of ${episodes.length}`);
+      const art = watchLink(episode.id, 'reel-art');
+      art.tabIndex = -1;
+      art.setAttribute('aria-hidden', 'true');
+      art.append(thumbImage(episode.id));
+      const copy = make('div', 'reel-copy');
+      copy.append(make('p', 'reel-eyebrow', i ? episode.date : `New · ${episode.date}`), make('h3', '', episode.title));
+      if (episode.guest) copy.append(make('p', 'reel-guest', episode.guest));
+      if (episode.excerpt) copy.append(make('p', 'reel-excerpt', episode.excerpt));
+      const watch = watchLink(episode.id, 'reel-watch');
+      watch.textContent = 'Watch on YouTube ↗';
+      watch.setAttribute('aria-label', `Watch ${episode.title} on YouTube`);
+      copy.append(watch);
+      slide.append(art, copy);
+      return slide;
+    });
+    const dots = episodes.map((episode, i) => {
+      const dot = make('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Show episode ${i + 1}: ${episode.title}`);
+      const track = make('span');
+      track.append(make('i'));
+      dot.append(track);
+      dot.addEventListener('click', () => show(i));
+      return dot;
+    });
+
+    let current = 0;
+    const loadArt = (i) => {
+      const image = slides[i].querySelector('img');
+      if (!image.src) image.src = thumb(episodes[i].id, 'maxresdefault');
+    };
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((slide, n) => slide.classList.toggle('is-active', n === current));
+      dots.forEach((dot, n) => {
+        if (n === current) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      loadArt(current);
+      loadArt((current + 1) % slides.length);
+      $('reel-glow').style.backgroundImage = `url("${thumb(episodes[current].id, 'mqdefault')}")`;
+    }
+
+    /* The progress bar's CSS animation is the timer, so whatever pauses the bar pauses the rotation. */
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const holds = { hover: false, focus: false, offscreen: true };
+    let stopped = false;
+    const icons = { pause: 'M2.5 2.5h4M4.5 2.5v11M2.5 13.5h4M9.5 2.5h4M11.5 2.5v11M9.5 13.5h4', play: 'M4.5 2.5 12.5 8l-8 5.5z' };
+    const toggle = $('reel-toggle');
+    const updateMotion = () => {
+      const auto = !stopped && !reducedMotion.matches && slides.length > 1;
+      reel.classList.toggle('is-auto', auto);
+      reel.classList.toggle('is-held', Object.values(holds).some(Boolean));
+      $('reel-slides').setAttribute('aria-live', auto ? 'off' : 'polite');
+      toggle.setAttribute('aria-label', stopped ? 'Play automatic rotation' : 'Pause automatic rotation');
+      toggle.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${stopped ? icons.play : icons.pause}"/></svg>`;
+    };
+    const hold = (reason, value) => { holds[reason] = value; updateMotion(); };
+
+    $('reel-slides').replaceChildren(...slides);
+    $('reel-dots').replaceChildren(...dots);
+    $('reel-dots').addEventListener('animationend', () => { if (!reducedMotion.matches) show(current + 1); });
+    $('reel-prev').addEventListener('click', () => show(current - 1));
+    $('reel-next').addEventListener('click', () => show(current + 1));
+    toggle.addEventListener('click', () => { stopped = !stopped; updateMotion(); });
+    reducedMotion.addEventListener('change', updateMotion);
+    $('reel-slides').addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold('hover', true); });
+    $('reel-slides').addEventListener('pointerleave', () => hold('hover', false));
+    reel.addEventListener('focusin', (e) => hold('focus', e.target.matches(':focus-visible')));
+    reel.addEventListener('focusout', () => hold('focus', false));
+    new IntersectionObserver(([entry]) => hold('offscreen', !entry.isIntersecting), { threshold: .25 }).observe(reel);
+
+    let touch = null;
+    $('reel-slides').addEventListener('touchstart', (e) => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+    $('reel-slides').addEventListener('touchend', (e) => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.clientX;
+      const dy = e.changedTouches[0].clientY - touch.clientY;
+      touch = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    });
+
+    reel.querySelector('.reel-controls').hidden = slides.length < 2;
+    show(0);
+    updateMotion();
   })();
 
   /* Atlas: countries shaded by mentions; choosing one lists its episodes with timestamp links. */

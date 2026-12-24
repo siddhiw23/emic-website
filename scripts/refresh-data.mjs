@@ -1,12 +1,14 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { fetchText, parseMarketCsv, parseYahooChart } from './feed-utils.mjs';
+import { decodeEntities, fetchText, formatDate, parseMarketCsv, parseYahooChart, parseYouTubeFeed } from './feed-utils.mjs';
 
 const dataDir = process.env.EMIC_DATA_DIR
   ? pathToFileURL(`${resolve(process.env.EMIC_DATA_DIR)}/`)
   : new URL('../data/', import.meta.url);
 const substackFeed = 'https://beatingsisyphus.substack.com/feed';
+const episodePlaylist = 'PLsusrzm7-OaTbS2kVoUfYs78COGlG85wf';
+const youtubeFeed = `https://www.youtube.com/feeds/videos.xml?playlist_id=${episodePlaylist}`;
 const data360Root = 'https://data360api.worldbank.org/data360/data';
 const embiCsv = 'https://raw.githubusercontent.com/mauforonda/credit_ratings/refs/heads/main/data/embi.csv';
 const marketPublicationId = '2PACX-1vSbh54AH-bn739vOKMiXQSKff3VM_7I8PFEQN3lNgKuElnbr6NW5hf8dDgW_BTFnENn6qhkHjrVDImr';
@@ -37,14 +39,6 @@ async function fetchJson(url) {
   return JSON.parse(await fetchText(url, 'application/json'));
 }
 
-function decodeEntities(value = '') {
-  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-  return value
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&([a-z]+);/gi, (match, name) => entities[name.toLowerCase()] ?? match);
-}
-
 function tag(xml, name) {
   const match = xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i'));
   return decodeEntities(match?.[1] || '').trim();
@@ -73,7 +67,7 @@ async function refreshPosts() {
     return {
       title: textOnly(tag(item, 'title')),
       link: tag(item, 'link'),
-      date: Number.isNaN(date.valueOf()) ? '' : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+      date: Number.isNaN(date.valueOf()) ? '' : formatDate(date),
       excerpt: textOnly(description).slice(0, 240),
       thumbnail: image,
       isPodcast: Boolean(enclosure)
@@ -81,6 +75,11 @@ async function refreshPosts() {
   }).filter((post) => post.title && /^https?:\/\//.test(post.link));
   if (!posts.length) throw new Error('Substack RSS contained no valid posts');
   await writeFile(new URL('posts.json', dataDir), `${JSON.stringify({ updatedAt: new Date().toISOString(), source: substackFeed, posts }, null, 2)}\n`);
+}
+
+async function refreshEpisodes() {
+  const episodes = parseYouTubeFeed(await fetchText(youtubeFeed, 'application/atom+xml, text/xml;q=0.9'));
+  await writeFile(new URL('episodes.json', dataDir), `${JSON.stringify({ updatedAt: new Date().toISOString(), source: youtubeFeed, episodes }, null, 2)}\n`);
 }
 
 async function refreshDevelopment() {
@@ -197,9 +196,12 @@ if (process.argv.includes('--market-only')) {
   await refreshMarkets();
 } else if (process.argv.includes('--posts-only')) {
   await refreshPosts();
+} else if (process.argv.includes('--episodes-only')) {
+  await refreshEpisodes();
 } else {
   const refreshes = [
     ['publication', refreshPosts],
+    ['episodes', refreshEpisodes],
     ['development', refreshDevelopment],
     ['market', refreshMarkets],
     ['credit', refreshCredit]

@@ -83,3 +83,39 @@ export function parseYahooChart(data, asset, now = new Date()) {
   });
   return validateSeries([...byDate].map(([date, value]) => ({ date, value })).sort((a, b) => a.date.localeCompare(b.date)), now);
 }
+
+export function decodeEntities(value = '') {
+  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  return value
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&([a-z]+);/gi, (match, name) => entities[name.toLowerCase()] ?? match);
+}
+
+export function formatDate(date) {
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+function clip(text, limit) {
+  return text.length <= limit ? text : `${text.slice(0, limit).replace(/[\s,;:]*\s\S*$/, '')}…`;
+}
+
+// YouTube's public playlist feed: at most 15 videos, in playlist order. Returns newest first.
+export function parseYouTubeFeed(xml) {
+  if (!/<feed[\s>]/i.test(xml)) throw new Error('YouTube response is not an Atom feed');
+  const field = (entry, name) =>
+    decodeEntities(entry.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i'))?.[1] || '').trim();
+  const episodes = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)].map(([, entry]) => {
+    const published = new Date(field(entry, 'published'));
+    return {
+      id: field(entry, 'yt:videoId'),
+      title: field(entry, 'title'),
+      published,
+      excerpt: clip(field(entry, 'media:description').split(/\n/)[0].trim(), 220)
+    };
+  }).filter((episode) => /^[\w-]{11}$/.test(episode.id) && episode.title && !Number.isNaN(episode.published.valueOf()));
+  if (!episodes.length) throw new Error('YouTube feed contained no valid episodes');
+  return episodes
+    .sort((a, b) => b.published - a.published)
+    .map(({ published, ...episode }) => ({ ...episode, date: formatDate(published) }));
+}
