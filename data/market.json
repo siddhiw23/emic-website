@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T22:26:00.522Z",
+  "updatedAt": "2026-12-29T07:03:12.727Z",
   "source": "https://finance.yahoo.com/",
   "sourceLabel": "Yahoo Finance",
   "delayed": true,
@@ -1346,16 +1346,12 @@
       "label": "USD / Mexican peso",
       "category": "Currency",
       "currency": "MXN",
-      "price": 19.912500381469727,
-      "changePercent": -0.16,
-      "timestamp": "2026-12-24",
+      "price": 19.86046028137207,
+      "changePercent": -0.26,
+      "timestamp": "2026-12-28",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/MXN%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-28",
-          "value": 17.748659133911133
-        },
         {
           "date": "2026-09-29",
           "value": 17.972030639648438
@@ -1607,6 +1603,10 @@
         {
           "date": "2026-12-24",
           "value": 19.912500381469727
+        },
+        {
+          "date": "2026-12-28",
+          "value": 19.86046028137207
         }
       ]
     },
@@ -1619,14 +1619,10 @@
       "currency": "CNY",
       "price": 6.7052001953125,
       "changePercent": 0,
-      "timestamp": "2026-12-24",
+      "timestamp": "2026-12-28",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/CNY%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-28",
-          "value": 6.712800025939941
-        },
         {
           "date": "2026-09-29",
           "value": 6.710299968719482
@@ -1878,6 +1874,10 @@
         {
           "date": "2026-12-24",
           "value": 6.7052001953125
+        },
+        {
+          "date": "2026-12-28",
+          "value": 6.7052001953125
         }
       ]
     },
@@ -1888,16 +1888,12 @@
       "label": "USD / Indian rupee",
       "category": "Currency",
       "currency": "INR",
-      "price": 92.8489990234375,
-      "changePercent": 0.11,
-      "timestamp": "2026-12-24",
+      "price": 92.83910369873047,
+      "changePercent": -0.01,
+      "timestamp": "2026-12-28",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/INR%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-09-28",
-          "value": 95.78829956054688
-        },
         {
           "date": "2026-09-29",
           "value": 95.98159790039062
@@ -2149,6 +2145,10 @@
         {
           "date": "2026-12-24",
           "value": 92.8489990234375
+        },
+        {
+          "date": "2026-12-28",
+          "value": 92.83910369873047
         }
       ]
     }
