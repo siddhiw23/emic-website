@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T19:50:49.458Z",
+  "updatedAt": "2027-01-02T06:08:21.339Z",
   "source": "https://finance.yahoo.com/",
   "sourceLabel": "Yahoo Finance",
   "delayed": true,
@@ -1373,10 +1373,6 @@
       "sourceLabel": "Yahoo Finance",
       "series": [
         {
-          "date": "2026-10-01",
-          "value": 18.077199935913086
-        },
-        {
           "date": "2026-10-02",
           "value": 18.314340591430664
         },
@@ -1648,10 +1644,6 @@
       "sourceLabel": "Yahoo Finance",
       "series": [
         {
-          "date": "2026-10-01",
-          "value": 6.704500198364258
-        },
-        {
           "date": "2026-10-02",
           "value": 6.704500198364258
         },
@@ -1922,10 +1914,6 @@
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/INR%3DX?range=3mo&interval=1d",
       "sourceLabel": "Yahoo Finance",
       "series": [
-        {
-          "date": "2026-10-01",
-          "value": 95.9271011352539
-        },
         {
           "date": "2026-10-02",
           "value": 96.22480010986328
